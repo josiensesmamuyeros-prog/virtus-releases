@@ -1,0 +1,11 @@
+{
+ "versionName": "0.15.17",
+ "versionCode": 117,
+ "releaseDate": "2026-12-09T12:51:10Z",
+ "downloadUrl": "https://github.com/josiensesmamuyeros-prog/virtus-releases/releases/download/v0.15.17/animapp.apk",
+ "sha256": "9ccd4ac37bae06aaf3cbe8e5ee109bf7338a6f6d0d1887a4e4d7d3257d4416b7",
+ "fileSize": 13000241,
+ "changelog": "Mejoras de Animapp: texto bíblico y lecturas dentro de cada jornada y avisos de actualización.",
+ "minSupportedVersion": 100,
+ "channel": "stable"
+}
