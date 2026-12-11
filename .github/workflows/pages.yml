@@ -1,0 +1,35 @@
+name: Publicar web
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Preparar sitio
+        run: |
+          mkdir -p _site/9a676d151722
+          cp -r site/. _site/9a676d151722/
+          printf 'User-agent: *\nDisallow: /\n' > _site/robots.txt
+          printf '<!doctype html><meta charset=utf-8><meta name=robots content=noindex><title>Animapp</title>' > _site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: d
+        uses: actions/deploy-pages@v4
